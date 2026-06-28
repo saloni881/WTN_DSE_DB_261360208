@@ -1,0 +1,474 @@
+ASSIGNMENT-Retrieving Data Using the SQL SELECT Statement
+
+1. Determine the Structure of DEPT Table and its Contents.
+
+Solution:
+To display structure: DESCRIBE DEPT;
+To display contents: SELECT * FROM DEPT;
+
+2. Determine the Structure of EMP Table and its Contents.
+
+Solution:
+To display structure: DESC EMP;
+To display contents: SELECT * FROM EMP;
+
+3. Display the Ename and Deptno from Emp table whose Empno is 7788.
+
+Solution:
+SELECT ENAME, DEPTNO
+FROM EMP
+WHERE EMPNO = 7788;
+
+ASSIGNMENT-Restricting and Sorting Data
+
+Question:1
+Display the ENAME, SAL, COMM from EMP table who earn commission and sort the records in descending order of Salary and Commission. Use column's numeric position in the ORDER BY clause.
+
+Answer:
+SELECT ENAME, SAL, COMM
+FROM EMP
+WHERE COMM IS NOT NULL
+ORDER BY 2 DESC, 3 DESC;
+
+Question: 2
+The HR department needs a query to display all unique job codes from the EMP table.
+
+Answer:
+SELECT DISTINCT JOB
+FROM EMP;
+
+Question:3
+
+The HR department wants more descriptive column headings for its report on employees. Name the column headings Emp #, Employee, Job, and Hire Date respectively by giving Column Aliases.
+
+Answer:
+SELECT EMPNO AS "Emp #", ENAME AS "Employee", JOB AS "Job", HIREDATE AS "Hire Date" FROM EMP;
+
+Question:4
+
+The HR department has requested a report of all employees and their job IDs. Display the last name concatenated with the job ID (separated by a comma and a space) and name the column Employee and Title by giving Column Alias.
+
+Answer:
+SELECT ENAME || ', ' || JOB AS "Employee and Title"
+FROM EMP;
+
+Question:5
+
+Create a query to display ENAME, JOB, HIREDATE and MGR separated by commas. Name the column title THE_OUTPUT.
+
+Answer:
+SELECT ENAME || ',' || JOB || ',' || HIREDATE || ',' || MGR AS THE_OUTPUT
+FROM EMP;
+
+Question: 6
+Create a report to display the ENAME, JOB and HIREDATE for the employees whose names are SCOTT or TURNER. Order the query in ascending order by HIREDATE.
+
+Answer:
+SELECT ENAME, JOB, HIREDATE
+FROM EMP
+WHERE ENAME IN ('SCOTT','TURNER')
+ORDER BY HIREDATE ASC;
+
+Question:7
+
+Display the ENAME and DEPTNO of all employees in departments 20 or 30 in ascending alphabetical order by ENAME.
+
+Answer:
+SELECT ENAME, DEPTNO
+FROM EMP
+WHERE DEPTNO IN (20,30)
+ORDER BY ENAME;
+
+Question:8
+
+Display the last name and salary of employees who earn between 2000 and 3000 and are in department 20 or 30. Label the columns Employee and Monthly Salary.
+
+Answer:
+SELECT ENAME AS "Employee", SAL AS "Monthly Salary" FROM EMP WHERE SAL BETWEEN 2000 AND 3000 AND DEPTNO IN (20,30);
+
+Question:9
+
+Display the last name and hire date for all employees who were hired in 1981.
+
+Answer:
+SELECT ENAME, HIREDATE
+FROM EMP
+WHERE HIREDATE BETWEEN '01-JAN-81' AND '31-DEC-81';
+
+Question: 10
+Display the ENAME and SAL of employees who earn more than an amount specified by the user after a prompt.
+
+Answer:
+SELECT ENAME, SAL
+FROM EMP
+WHERE SAL > &SALARY;
+
+Question:11
+
+Create a report to display the last name and job title of all employees who do not have a manager.
+
+Answer:
+SELECT ENAME, JOB
+FROM EMP
+WHERE MGR IS NULL;
+
+Question:12
+
+Create a query that prompts the user for Manager ID and generates EMPNO, ENAME, SAL and DEPTNO. The user should have the ability to sort the records on a selected column.
+
+Answer:
+SELECT EMPNO, ENAME, SAL, DEPTNO
+FROM EMP
+WHERE MGR = &MANAGER_ID
+ORDER BY &COLUMN_NAME;
+
+Question:13
+
+Create a query that prompts the user for a Manager ID and generates EMPNO, ENAME, SALARY and DEPARTMENT for that manager's employees. The report should be sortable on a selected column.
+
+Answer:
+
+SELECT EMPNO, ENAME, SAL, DEPTNO FROM EMP WHERE MGR = &MGR ORDER BY &COLUMN_NAME;
+
+Question:14
+
+Display all employee last names in which the third letter of the name is A.
+
+Answer:
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '__A%';
+
+Question:15
+
+Display the last names of all employees who have both an A and an S in their ENAME.
+
+Answer:
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '%A%'
+AND ENAME LIKE '%S%';
+
+Question:16
+
+Display the ENAME, JOB and SAL for all employees whose jobs are CLERK and whose salary is 800 or 950 or 1300.
+
+Answer:
+
+SELECT ENAME, JOB, SAL
+FROM EMP
+WHERE JOB = 'CLERK'
+AND SAL IN (800,950,1300);
+
+Using Single-Row Functions to Customize The Output
+
+Question:1
+
+Write a query to display the current date. Label the column Date.
+
+Answer:
+SELECT SYSDATE AS "Date"
+FROM DUAL;
+
+Question:2
+
+The HR department needs a report to display the employee number, last name, salary, and salary increased by 15.5% (expressed as a whole number) for each employee. Label the column New Salary.
+
+Answer:
+SELECT EMPNO, ENAME,SAL,ROUND(SAL * 1.155) AS "New Salary" FROM EMP;
+
+Question:3
+
+Modify the previous query to add a column alias that subtracts the old salary from the new salary. Label the column Increase.
+
+Answer:
+
+SELECT EMPNO,ENAME,SAL,ROUND(SAL * 1.155) AS "New Salary", ROUND(SAL * 1.155) - SAL AS "Increase"
+FROM EMP;
+
+Question:4
+
+Write a query that displays the employee name (with the first letter uppercase and all other letters lowercase) and the length of the employee name for all employees whose names start with J, A, or M. Give each column an appropriate label. Sort the results by employee names.
+
+Answer:
+
+SELECT INITCAP(LOWER(ENAME)) AS "Employee", LENGTH(ENAME) AS "Length"
+FROM EMP WHERE ENAME LIKE 'J%'OR ENAME LIKE 'A%'OR ENAME LIKE 'M%'
+ORDER BY ENAME;
+
+Question:5
+
+Rewrite the query so that the user is prompted to enter a letter that starts the employee name.
+
+Answer:
+
+SELECT ENAME FROM EMP WHERE ENAME LIKE UPPER('&LETTER') || '%';
+
+Question:6
+
+The HR department wants to find the length of employment for each employee. Display the employee name and calculate the number of months between today and the date on which the employee was hired. Label the column MONTHS_WORKED. Order the results by the number of months employed. Round the number of months to the nearest whole number.
+
+Answer:
+
+SELECT ENAME,ROUND(MONTHS_BETWEEN(SYSDATE, HIREDATE)) AS MONTHS_WORKED
+FROM EMP
+ORDER BY MONTHS_WORKED;
+
+Question:7
+
+Create a report that produces the following for each employee:
+<Employee Name> earns <Salary> monthly but wants <3 times Salary>.
+Label the column Dream Salaries.
+
+Answer:
+
+SELECT ENAME || ' earns ' || SAL || ' monthly but wants ' || (SAL*3) AS "Dream Salaries"
+FROM EMP;
+
+Question:8
+
+Create a query to display the employee name and salary for all employees. Format the salary to be 15 characters long, left-padded with the $ symbol. Label the column SALARY.
+
+Answer:
+
+SELECT ENAME,LPAD(SAL,15,'$') AS SALARY
+FROM EMP;
+
+Question:9
+
+Display each employee's last name, hire date, and salary review date, which is the first Monday after six months of service. Label the column REVIEW. Format the dates similar to:
+Monday, the Thirty-First of July, 2000
+
+Answer:
+
+SELECT ENAME, HIREDATE,TO_CHAR(NEXT_DAY(ADD_MONTHS(HIREDATE,6),'MONDAY'),'Day, "the" DDSP "of" Month, YYYY') AS REVIEW
+FROM EMP;
+
+Question:10
+
+Display the employee name, hire date, and day of the week on which the employee started. Label the column DAY. Order the results by the day of the week, starting with Monday.
+
+Answer:
+
+SELECT ENAME,HIREDATE,TO_CHAR(HIREDATE,'Day') AS DAY
+FROM EMP
+ORDER BY TO_CHAR(HIREDATE,'D');
+
+Question:11
+
+Create a query that displays the employees' last names and commission amounts. If an employee does not earn commission, show "No Commission." Label the column COMM.
+
+Answer:
+
+SELECT ENAME,NVL(TO_CHAR(COMM),'No Commission.') AS COMM
+FROM EMP;
+
+Question:12
+
+Create a query that displays the first eight characters of the employees' last names and indicates the amounts of their salaries with asterisks. Each asterisk signifies a thousand dollars. Sort the data in descending order of salary. Label the column EMPLOYEES_AND_THEIR_SALARIES.
+
+Answer:
+
+SELECT RPAD(SUBSTR(ENAME,1,8),8 + ROUND(SAL/1000),'*') AS EMPLOYEES_AND_THEIR_SALARIES
+FROM EMP
+ORDER BY SAL DESC;
+
+Question:13
+
+Using the DECODE function, display the grade of all employees based on the value of the JOB column using the following data:
+PRESIDENT → A
+MANAGER → B
+SALESMAN → C
+CLERK → D
+Others → E
+
+Answer:
+
+SELECT ENAME,JOB,DECODE(JOB,'PRESIDENT','A','MANAGER','B','SALESMAN','C','CLERK','D','E') AS GRADE
+FROM EMP;
+
+Question:14
+
+Rewrite the previous query using the CASE syntax.
+Answer:
+
+SELECT ENAME, JOB,CASEWHEN JOB='PRESIDENT' THEN 'A'WHEN JOB='MANAGER' THEN 'B'WHEN JOB='SALESMAN' THEN 'C'WHEN JOB='CLERK' THEN 'D'ELSE 'E'END AS GRADE FROM EMP;
+
+Group Functions
+
+Question 1
+Find the highest, lowest, sum, and average salary of all employees.
+Label the columns Maximum, Minimum, Sum, and Average respectively.
+
+Answer: SELECT MAX(SAL) AS Maximum, MIN(SAL) AS Minimum, SUM(SAL) AS
+Sum, ROUND(AVG(SAL)) AS Average FROM EMP;
+
+Question 2
+Maximum, Minimum, Sum, and Average respectively. Round your results to
+the nearest whole number.
+
+Answer: SELECT ROUND(MAX(SAL)) AS Maximum, ROUND(MIN(SAL)) AS Minimum,
+ROUND(SUM(SAL)) AS Sum, ROUND(AVG(SAL)) AS Average FROM EMP;
+
+Question 3
+Modify the above query to display the minimum, maximum, sum, and average
+salary for each job type.
+
+Answer: SELECT JOB, MIN(SAL), MAX(SAL), SUM(SAL), ROUND(AVG(SAL)) FROM
+EMP GROUP BY JOB;
+
+Question 4
+Write a query to display the number of people with the same job.
+
+Answer: SELECT JOB, COUNT(*) AS TOTAL_EMPLOYEES FROM EMP GROUP BY JOB;
+
+Question 5
+Determine the number of managers without listing them. Label the column
+Number of Managers.
+
+Answer: SELECT COUNT(DISTINCT MGR) AS “Number of Managers” FROM EMP;
+
+Question 6
+Find the difference between the highest and lowest salaries. Label the
+column DIFFERENCE.
+
+Answer: SELECT MAX(SAL)-MIN(SAL) AS DIFFERENCE FROM EMP;
+
+Question 7
+Create a report to display the manager number and the salary of the
+lowest-paid employee for that manager. Exclude anyone whose manager is
+not known. Exclude any groups where the minimum salary is $2000 or less.
+Sort the output in descending order of salary.
+
+Answer: SELECT MGR, MIN(SAL) AS LOWEST_SALARY FROM EMP WHERE MGR IS NOT
+NULL GROUP BY MGR HAVING MIN(SAL) > 2000 ORDER BY LOWEST_SALARY DESC;
+
+Question 8
+Create a query to display the total number of employees and, of that
+total, the number of employees hired in 1980, 1981, and 1982. Create
+appropriate column headings.
+
+Answer: SELECT COUNT(*) AS TOTAL_EMPLOYEES, SUM(CASE WHEN EXTRACT(YEAR
+FROM HIREDATE)=1980 THEN 1 ELSE 0 END) AS HIRED_1980, SUM(CASE WHEN
+EXTRACT(YEAR FROM HIREDATE)=1981 THEN 1 ELSE 0 END) AS HIRED_1981,
+SUM(CASE WHEN EXTRACT(YEAR FROM HIREDATE)=1982 THEN 1 ELSE 0 END) AS
+HIRED_1982 FROM EMP;
+
+Set Operators 
+
+Question 1
+
+Create a matrix query to display the job, the salary for that job based
+on department number, and the total salary for that job, for departments
+10, 20, and 30, giving each column an appropriate heading.
+
+Answer: SELECT JOB, SUM(DECODE(DEPTNO,10,SAL)) AS DEPT10,
+SUM(DECODE(DEPTNO,20,SAL)) AS DEPT20, SUM(DECODE(DEPTNO,30,SAL)) AS
+DEPT30, SUM(SAL) AS TOTAL FROM EMP GROUP BY JOB;
+
+Question 2
+
+Using set operator display the DEPTNO,SUM(SAL) for each dept,
+JOB,SUM(SAL) for each Job and Total Salary.
+
+Answer: SELECT TO_CHAR(DEPTNO) AS CATEGORY, SUM(SAL) AS TOTAL_SALARY
+FROM EMP GROUP BY DEPTNO UNION SELECT JOB, SUM(SAL) FROM EMP GROUP BY
+JOB UNION SELECT ‘TOTAL’, SUM(SAL) FROM EMP;
+
+Question 3
+
+Using Set Operator display the JOB and DEPTNO in employees working in
+deptno 20,10,30 in that order.
+
+Answer: SELECT JOB, DEPTNO FROM EMP WHERE DEPTNO=20 UNION ALL SELECT
+JOB, DEPTNO FROM EMP WHERE DEPTNO=10 UNION ALL SELECT JOB, DEPTNO FROM
+EMP WHERE DEPTNO=30;
+
+
+JOINS
+
+Question 1
+Write a query for the HR department to produce the addresses of all the departments. Use the EMP and DEPT tables. Show the EMPNO, ENAME, SAL, DNAME and LOC in the output. Use a NATURAL JOIN.
+
+Answer:
+SELECT EMPNO, ENAME, SAL, DNAME, LOC
+FROM EMP NATURAL JOIN DEPT;
+
+Question 2
+Answer:
+SELECT JOB, MGR, SAL, COMM, DNAME
+FROM EMP E JOIN DEPT D
+ON E.DEPTNO=D.DEPTNO
+WHERE JOB='SALESMAN';
+
+Question 3
+Answer:
+SELECT ENAME, JOB, E.DEPTNO, DNAME
+FROM EMP E JOIN DEPT D
+ON E.DEPTNO=D.DEPTNO
+WHERE LOC='DALLAS';
+
+Question 4
+Answer:
+SELECT E.ENAME AS Employee,E.EMPNO AS "Emp#",M.ENAME AS Manager,M.EMPNO AS "Mgr#"
+FROM EMP E JOIN EMP M
+ON E.MGR=M.EMPNO;
+
+Question 5
+Answer:
+SELECT E.ENAME,E.EMPNO,M.ENAME AS Manager,M.EMPNO AS "Mgr#"
+FROM EMP E LEFT OUTER JOIN EMP M
+ON E.MGR=M.EMPNO
+ORDER BY E.EMPNO;
+
+Question 6
+Answer:
+DESC SALGRADE;
+SELECT ENAME,JOB,DNAME,SAL,GRADE
+FROM EMP E JOIN DEPT D ON E.DEPTNO=D.DEPTNO
+JOIN SALGRADE S
+ON E.SAL BETWEEN S.LOSAL AND S.HISAL;
+
+Question 7
+Answer:
+SELECT ENAME,DNAME
+FROM EMP E RIGHT OUTER JOIN DEPT D
+ON E.DEPTNO=D.DEPTNO;
+
+Question 8
+Answer:
+SELECT E.ENAME,E.HIREDATE,M.ENAME,M.HIREDATE
+FROM EMP E LEFT OUTER JOIN EMP M
+ON E.MGR=M.EMPNO
+WHERE E.HIREDATE<M.HIREDATE;
+
+Question 9
+Answer:
+SELECT EMPNO,ENAME,DNAME,LOC
+FROM EMP JOIN DEPT USING(DEPTNO)
+WHERE JOB='CLERK';
+
+Question 10
+Answer:
+SELECT ENAME,SAL,MGR,DNAME
+FROM EMP E JOIN DEPT D
+ON E.DEPTNO=D.DEPTNO
+WHERE SAL>2000;
+
+Question 11
+Answer:
+SELECT EMPNO,ENAME,JOB,E.DEPTNO,DNAME,LOC
+FROM EMP E LEFT OUTER JOIN DEPT D
+ON E.DEPTNO=D.DEPTNO;
+
+Question 12
+Answer:
+SELECT ENAME,DNAME
+FROM EMP E RIGHT OUTER JOIN DEPT D
+ON E.DEPTNO=D.DEPTNO;
+
+Question 13
+Answer:
+SELECT EMPNO,DNAME,LOC
+FROM EMP E FULL OUTER JOIN DEPT D
+ON E.DEPTNO=D.DEPTNO;

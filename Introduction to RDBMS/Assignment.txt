@@ -1,0 +1,43 @@
+Normalization Assignment
+
+Question 1: Observe the structure of the given EMPLOYEE table and suggest
+whether it can be further normalized.
+Table: EMPNO, ENAME, SAL, DEPTNO, DNAME, LOC
+Explain what normal form this table is in and how it can be converted to
+the next normal form.
+
+Answer: - Primary Key: EMPNO - Current Normal Form: 2NF - Reason: - All
+values are atomic (1NF). - Single-column primary key means no partial
+dependency. - DNAME and LOC depend on DEPTNO, not directly on EMPNO
+(transitive dependency), so it is not in 3NF.
+
+Convert to 3NF:
+EMPLOYEE(EMPNO, ENAME, SAL, DEPTNO)
+DEPARTMENT(DEPTNO, DNAME, LOC)
+Foreign Key: EMPLOYEE.DEPTNO -> DEPARTMENT.DEPTNO
+
+Question 2: Observe the structure of the STUDENT table and suggest whether
+it can be further normalized.
+Table: ROLLNO, NAME, AGE, EXAM, MARKS, GRADE
+Explain the current normal form and convert it to the next normal form.
+
+Answer: - Primary Key: (ROLLNO, EXAM) - Current Normal Form: 2NF -
+Reason: - Atomic values satisfy 1NF. - NAME and AGE depend only on
+ROLLNO (partial dependency). - MARKS and GRADE depend on both ROLLNO and
+EXAM.
+Convert to 3NF by first removing partial dependency:
+STUDENT(ROLLNO, NAME, AGE)
+RESULT(ROLLNO, EXAM, MARKS, GRADE)
+If GRADE is derived from MARKS, then further normalize:
+RESULT(ROLLNO, EXAM, MARKS)
+GRADE_MASTER(MIN_MARKS, MAX_MARKS, GRADE)
+
+Question 3: Observe the EMPLOYEE table below and identify the problem.
+Table: EMPNO, PROJECT_NO, NO_OF_DAYS, CUSTOMERNAME
+Composite Primary Key: (EMPNO, PROJECT_NO)
+
+Answer: Problem: - CUSTOMERNAME depends only on PROJECT_NO. - This is a
+partial dependency. - Table is only in 1NF and violates 2NF.
+Normalization:
+EMPLOYEE_PROJECT(EMPNO, PROJECT_NO, NO_OF_DAYS)
+PROJECT(PROJECT_NO, CUSTOMERNAME)
